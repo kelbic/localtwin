@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LocalTwin — 100% Offline Synthetic Data Twins for NDA-Locked Files</title>
-  <meta name="description" content="Use Claude & ChatGPT on NDA-locked Excel, CSV, DOCX, and PDF files without raw client data ever leaving your laptop. Zero network calls. Runs in Airplane Mode." />
+  <meta name="description" content="Use Claude & ChatGPT on NDA-locked Excel, CSV, DOCX, and Digital PDF files without raw client data ever leaving your laptop. Zero network calls. Runs in Airplane Mode." />
   <style>
     :root {
       --bg: #ffffff;
@@ -26,6 +26,9 @@
       --red-bg: #fef2f2;
       --red-border: #f5c2c7;
       --red-text: #991b1b;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+      --blue-text: #1e40af;
       --green-bg: #ecfdf5;
       --green-border: #a7f3d0;
       --green-text: #065f46;
@@ -267,11 +270,18 @@
       gap: 8px;
       font-size: 15px;
       font-weight: 600;
+      line-height: 1.35;
+      text-align: center;
       padding: 13px 22px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       cursor: pointer;
       transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: default;
     }
 
     .btn-primary {
@@ -280,7 +290,7 @@
       border-color: var(--graphite-950);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--graphite-800);
     }
 
@@ -290,7 +300,7 @@
       border-color: var(--border-strong);
     }
 
-    .btn-secondary:hover {
+    .btn-secondary:hover:not(:disabled) {
       background: var(--bg-subtle);
       border-color: var(--graphite-700);
     }
@@ -301,12 +311,12 @@
       border-color: var(--green-text);
     }
 
-    .btn-green:hover {
+    .btn-green:hover:not(:disabled) {
       background: #044e3b;
     }
 
     .btn-sm {
-      padding: 7px 12px;
+      padding: 8px 13px;
       font-size: 13px;
     }
 
@@ -372,11 +382,66 @@
       background: var(--graphite-950);
       border: 1px solid var(--graphite-700);
       color: var(--text-on-dark-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .demo-tab-btn.active .tab-pill {
       color: #d1fae5;
       border-color: var(--green-text);
+    }
+
+    /* Unified 3-color Demo Legend */
+    .demo-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      padding: 10px 20px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--graphite-800);
+    }
+
+    .demo-legend-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--graphite-500);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-weight: 500;
+    }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin-top: 3px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .legend-swatch-raw {
+      background: var(--red-bg);
+      border: 1.5px solid #dc2626;
+    }
+
+    .legend-swatch-twin {
+      background: var(--blue-bg);
+      border: 1.5px solid #2563eb;
+    }
+
+    .legend-swatch-preserved {
+      background: var(--green-bg);
+      border: 1.5px solid #059669;
     }
 
     .demo-steps-bar {
@@ -427,49 +492,13 @@
       display: block;
     }
 
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 3px;
-      border: 1px solid transparent;
-    }
-
-    .badge-red {
-      background: var(--red-bg);
-      color: var(--red-text);
-      border-color: var(--red-border);
-    }
-
-    .badge-green {
-      background: var(--green-bg);
-      color: var(--green-text);
-      border-color: var(--green-border);
-    }
-
-    .badge-neutral {
-      background: var(--bg-subtle);
-      color: var(--graphite-700);
-      border-color: var(--border);
-    }
-
     /* Data sheet tables */
     .sheet-label {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 10px;
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 600;
@@ -508,6 +537,7 @@
       border-right: 1px solid var(--border);
       text-align: left;
       white-space: nowrap;
+      vertical-align: top;
     }
 
     .sheet-table th:last-child,
@@ -535,14 +565,33 @@
     }
 
     .cell-synthetic {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      font-weight: 600;
+    }
+
+    .cell-formula,
+    .cell-preserved {
       background: var(--green-bg);
       color: var(--green-text);
       font-weight: 600;
     }
 
-    .cell-formula {
-      color: var(--graphite-800);
-      background: #fafafa;
+    .cell-delta {
+      display: block;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--graphite-600);
+    }
+
+    .cell-synthetic .cell-delta {
+      color: #3b5998;
+    }
+
+    .cell-formula .cell-delta,
+    .cell-preserved .cell-delta {
+      color: #047857;
     }
 
     /* Step 3 Split restore view */
@@ -561,6 +610,11 @@
       flex-direction: column;
     }
 
+    .output-box.waiting-box {
+      background: #ffffff;
+      border-color: var(--blue-border);
+    }
+
     .output-box.restored-box {
       background: #ffffff;
       border-color: var(--green-border);
@@ -575,9 +629,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px 8px;
       background: #eef1f5;
       color: var(--graphite-800);
+    }
+
+    .output-box.waiting-box .output-box-header {
+      background: var(--blue-bg);
+      border-bottom-color: var(--blue-border);
+      color: var(--blue-text);
     }
 
     .output-box.restored-box .output-box-header {
@@ -604,6 +665,13 @@
       background: var(--bg-subtle);
     }
 
+    .output-box.waiting-box .output-box-footer {
+      background: var(--blue-bg);
+      border-top-color: var(--blue-border);
+      color: var(--blue-text);
+      font-weight: 500;
+    }
+
     .output-box.restored-box .output-box-footer {
       background: var(--green-bg);
       border-top-color: var(--green-border);
@@ -626,23 +694,6 @@
       text-align: center;
     }
 
-    .tok-syn {
-      background: #e5e7eb;
-      color: var(--graphite-950);
-      padding: 1px 5px;
-      border-radius: 3px;
-      font-weight: 600;
-    }
-
-    .tok-real {
-      background: var(--green-bg);
-      color: var(--green-text);
-      border: 1px solid var(--green-border);
-      padding: 1px 5px;
-      border-radius: 3px;
-      font-weight: 600;
-    }
-
     .tok-raw {
       background: var(--red-bg);
       color: var(--red-text);
@@ -652,10 +703,20 @@
       font-weight: 600;
     }
 
-    .tok-keep {
-      background: #eef2f6;
-      color: var(--graphite-800);
-      border: 1px dashed var(--border-strong);
+    .tok-twin {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    .tok-preserved,
+    .tok-restored {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
       padding: 1px 5px;
       border-radius: 3px;
       font-weight: 600;
@@ -684,7 +745,8 @@
       color: var(--graphite-700);
       display: flex;
       justify-content: space-between;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 4px 10px;
     }
 
     .doc-paper-content {
@@ -1035,7 +1097,7 @@
 
     .radio-option {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -1051,7 +1113,13 @@
 
     .radio-option input[type="radio"] {
       accent-color: var(--graphite-950);
-      margin: 0;
+      margin: 3px 0 0;
+      flex-shrink: 0;
+    }
+
+    .format-hint {
+      color: var(--graphite-500);
+      font-size: 12.5px;
     }
 
     .text-input {
@@ -1091,17 +1159,12 @@
       color: var(--graphite-500);
     }
 
-    /* Step 2 payment options */
+    /* Step 2 B2B billing options */
     .payment-option {
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 16px;
-      margin-bottom: 16px;
+      padding: 18px;
       background: var(--bg-subtle);
-    }
-
-    .payment-option:last-child {
-      margin-bottom: 0;
     }
 
     .payment-option h4 {
@@ -1111,56 +1174,27 @@
     }
 
     .payment-option p {
-      margin: 0 0 12px;
+      margin: 0 0 14px;
       font-size: 13.5px;
       color: var(--graphite-600);
     }
 
-    .wallet-row {
-      margin-bottom: 10px;
+    .step2-actions {
+      display: grid;
+      gap: 10px;
     }
 
-    .wallet-label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--graphite-600);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-    }
-
-    .wallet-copy-box {
-      display: flex;
-      gap: 8px;
-      align-items: stretch;
-    }
-
-    .wallet-addr {
-      flex: 1;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 8px 10px;
-      background: #ffffff;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      color: var(--graphite-900);
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-
-    .tx-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
+    .step2-actions .btn {
+      width: 100%;
     }
 
     .status-box {
       display: none;
-      margin-top: 12px;
+      margin-top: 14px;
       padding: 12px 14px;
       border-radius: var(--radius-sm);
       font-size: 13.5px;
+      line-height: 1.5;
       background: var(--green-bg);
       border: 1px solid var(--green-border);
       color: var(--green-text);
@@ -1180,6 +1214,7 @@
       color: var(--green-text);
       border-radius: var(--radius-sm);
       margin-bottom: 16px;
+      overflow-wrap: anywhere;
     }
 
     .hidden {
@@ -1202,7 +1237,23 @@
       flex-wrap: wrap;
     }
 
+    .footer-disclaimer {
+      margin: 14px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--graphite-500);
+    }
+
     /* Responsive */
+    .cards-3 > *,
+    .founding-grid > *,
+    .restore-grid > *,
+    .doc-split > * {
+      min-width: 0;
+    }
+
     @media (max-width: 960px) {
       .cards-3 {
         grid-template-columns: 1fr;
@@ -1215,6 +1266,7 @@
       }
       .restore-action-col {
         flex-direction: row;
+        flex-wrap: wrap;
         justify-content: flex-start;
       }
       .doc-split {
@@ -1239,6 +1291,10 @@
         border-left: none;
         border-top: 1px solid var(--border-dark);
       }
+      .demo-legend {
+        padding: 10px 16px;
+        gap: 6px 14px;
+      }
       .demo-steps-bar {
         grid-template-columns: 1fr;
       }
@@ -1249,11 +1305,25 @@
       .demo-body {
         padding: 16px;
       }
-      .tx-row {
-        flex-direction: column;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 16px;
       }
-      .wallet-copy-box {
-        flex-direction: column;
+      .brand-tag {
+        display: none;
+      }
+      .header-cta {
+        padding: 7px 11px;
+        font-size: 12.5px;
+      }
+      .hero-actions .btn {
+        width: 100%;
+      }
+      .offer-card,
+      .form-card {
+        padding: 20px 16px;
       }
     }
   </style>
@@ -1312,9 +1382,26 @@
               <span class="tab-pill">.XLSX / .CSV</span>
             </button>
             <button type="button" class="demo-tab-btn" role="tab" aria-selected="false" data-tab="docx" id="tab-btn-docx">
-              <span>Legal Contract / Memo (DOCX / PDF)</span>
-              <span class="tab-pill">.DOCX / .PDF</span>
+              <span>Legal Contract / Memo (DOCX &amp; Digital PDF)</span>
+              <span class="tab-pill">.DOCX / DIGITAL PDF</span>
             </button>
+          </div>
+
+          <!-- Compact Unified Color Legend -->
+          <div class="demo-legend" aria-label="Color legend">
+            <span class="demo-legend-title">Color Key:</span>
+            <span class="legend-item">
+              <span class="legend-swatch legend-swatch-raw" aria-hidden="true"></span>
+              <span>Raw Client Data (Stays on Disk)</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch legend-swatch-twin" aria-hidden="true"></span>
+              <span>Synthetic Twin (Safe for Cloud LLM)</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch legend-swatch-preserved" aria-hidden="true"></span>
+              <span>Preserved Logic (<code>=SUMIFS</code> / Governing Law) &amp; Locally Restored Output</span>
+            </span>
           </div>
 
           <!-- ==================== TAB A: EXCEL / CSV ==================== -->
@@ -1328,15 +1415,9 @@
             <div class="demo-body">
               <!-- Excel Step 1 -->
               <div class="demo-panel active" data-demo-panel="excel" data-step-panel="1">
-                <div class="badge-row">
-                  <span class="badge badge-red">4 sensitive fields detected</span>
-                  <span class="badge badge-neutral">Linked tabs: Invoices + Bank + Ledger</span>
-                  <span class="badge badge-neutral">Local scan · 0 packets sent</span>
-                </div>
-
                 <div class="sheet-label">
-                  <span>Sheet 1: Invoices</span>
-                  <span>Status: RAW (NDA-LOCKED)</span>
+                  <span>Sheet 1: Invoices · 4 sensitive fields detected</span>
+                  <span>RAW · STAYS ON DISK (0 PACKETS SENT)</span>
                 </div>
                 <div class="table-wrap">
                   <table class="sheet-table">
@@ -1357,7 +1438,7 @@
                         <td class="cell-sensitive">DE89 3704 0044 0532 0130 00</td>
                         <td class="cell-sensitive">€142,500.00</td>
                         <td class="cell-formula">=SUMIFS(Ledger!D:D, Ledger!B:B, A2)</td>
-                        <td>Margin: 24.0%</td>
+                        <td class="cell-preserved">Margin: 24.0%</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1384,7 +1465,7 @@
                         <td class="cell-sensitive">Acme Holdings GmbH</td>
                         <td class="cell-sensitive">DE89 3704 0044 0532 0130 00</td>
                         <td class="cell-sensitive">€122,500.00</td>
-                        <td>€20,000.00</td>
+                        <td class="cell-sensitive">€20,000.00</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1398,13 +1479,6 @@
 
               <!-- Excel Step 2 -->
               <div class="demo-panel" data-demo-panel="excel" data-step-panel="2">
-                <div class="badge-row">
-                  <span class="badge badge-green">Valid MOD-97 IBAN</span>
-                  <span class="badge badge-green">Exact 1.20x scale</span>
-                  <span class="badge badge-green">Cross-sheet IDs linked</span>
-                  <span class="badge badge-green">0 broken formulas</span>
-                </div>
-
                 <div class="sheet-label">
                   <span>Sheet 1: Invoices (Synthetic Twin)</span>
                   <span>SAFE TO UPLOAD TO CLAUDE / CHATGPT</span>
@@ -1423,12 +1497,30 @@
                     </thead>
                     <tbody>
                       <tr>
-                        <td class="cell-synthetic">INV-2026-8831</td>
-                        <td class="cell-synthetic">Nordic Craft GmbH</td>
-                        <td class="cell-synthetic">DE44 5001 0517 5407 3249 31</td>
-                        <td class="cell-synthetic">€171,000.00</td>
-                        <td class="cell-formula">=SUMIFS(Ledger!D:D, Ledger!B:B, A2)</td>
-                        <td>Margin: 24.0%</td>
+                        <td class="cell-synthetic">
+                          INV-2026-8831
+                          <span class="cell-delta">was: INV-2026-0412</span>
+                        </td>
+                        <td class="cell-synthetic">
+                          Nordic Craft GmbH
+                          <span class="cell-delta">was: Acme Holdings</span>
+                        </td>
+                        <td class="cell-synthetic">
+                          DE44 5001 0517 5407 3249 31
+                          <span class="cell-delta">was: DE89…0130 00 · MOD-97 valid</span>
+                        </td>
+                        <td class="cell-synthetic">
+                          €171,000.00
+                          <span class="cell-delta">€142.5k × 1.20 -&gt; €171.0k</span>
+                        </td>
+                        <td class="cell-formula">
+                          =SUMIFS(Ledger!D:D, Ledger!B:B, A2)
+                          <span class="cell-delta">0 broken formulas</span>
+                        </td>
+                        <td class="cell-preserved">
+                          Margin: 24.0%
+                          <span class="cell-delta">exact ratio preserved</span>
+                        </td>
                       </tr>
                     </tbody>
                   </table>
@@ -1451,62 +1543,72 @@
                     </thead>
                     <tbody>
                       <tr>
-                        <td class="cell-synthetic">INV-2026-8831</td>
-                        <td class="cell-synthetic">Nordic Craft GmbH</td>
-                        <td class="cell-synthetic">DE44 5001 0517 5407 3249 31</td>
-                        <td class="cell-synthetic">€147,000.00</td>
-                        <td>€24,000.00</td>
+                        <td class="cell-synthetic">
+                          INV-2026-8831
+                          <span class="cell-delta">linked to Sheet 1 · A2</span>
+                        </td>
+                        <td class="cell-synthetic">
+                          Nordic Craft GmbH
+                          <span class="cell-delta">was: Acme Holdings</span>
+                        </td>
+                        <td class="cell-synthetic">
+                          DE44 5001 0517 5407 3249 31
+                          <span class="cell-delta">same synthetic IBAN</span>
+                        </td>
+                        <td class="cell-synthetic">
+                          €147,000.00
+                          <span class="cell-delta">€122.5k × 1.20 -&gt; €147.0k</span>
+                        </td>
+                        <td class="cell-synthetic">
+                          €24,000.00
+                          <span class="cell-delta">€20.0k × 1.20 -&gt; €24.0k</span>
+                        </td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
 
                 <div class="demo-step-nav">
-                  <span class="demo-step-hint">Exact ratios (24.0% margin) and Excel formulas remain intact for LLM analysis.</span>
+                  <span class="demo-step-hint">Exact ratios (24.0% margin) and <code>=SUMIFS</code> formulas remain intact for LLM analysis.</span>
                   <button type="button" class="btn btn-primary btn-sm" data-goto-demo="excel" data-goto-step="3">See Re-mapped LLM Output →</button>
                 </div>
               </div>
 
               <!-- Excel Step 3 -->
               <div class="demo-panel" data-demo-panel="excel" data-step-panel="3">
-                <div class="badge-row">
-                  <span class="badge badge-green">Amounts auto-rescaled (÷1.20) &amp; entities restored locally</span>
-                  <span class="badge badge-neutral">Zero cloud roundtrip</span>
-                </div>
-
                 <div class="restore-grid">
                   <div class="output-box">
                     <div class="output-box-header">
                       <span>Claude Output (on Synthetic Twin)</span>
-                      <span>INPUT</span>
+                      <span>CLOUD LLM RESPONSE</span>
                     </div>
                     <div class="output-box-body">
                       <strong>Reconciliation Finding:</strong><br />
-                      <span class="tok-syn">Nordic Craft GmbH</span> (<span class="tok-syn">INV-2026-8831</span>) shows a <span class="tok-syn">€24,000</span> variance between the booked invoice (<span class="tok-syn">€171,000.00</span>) and the settled bank wire on IBAN <span class="tok-syn">DE44 5001 0517 5407 3249 31</span>. Gross margin remains steady at 24.0%; recommend requesting remittance advice for the unpaid tranche.
+                      <span class="tok-twin">Nordic Craft GmbH</span> (<span class="tok-twin">INV-2026-8831</span>) shows a <span class="tok-twin">€24,000</span> variance between the booked invoice (<span class="tok-twin">€171,000.00</span>) and the settled bank wire on IBAN <span class="tok-twin">DE44 5001 0517 5407 3249 31</span>. Gross margin remains steady at <span class="tok-preserved">24.0%</span>; recommend requesting remittance advice for the unpaid tranche.
                     </div>
                     <div class="output-box-footer">Paste LLM response into LocalTwin</div>
                   </div>
 
                   <div class="restore-action-col">
-                    <button type="button" class="btn btn-green btn-sm" id="excel-restore-btn">Restore Real Values</button>
-                    <span class="restore-meta" id="excel-restore-meta">1-click local remap</span>
+                    <button type="button" class="btn btn-green btn-sm" id="excel-restore-btn" aria-pressed="false">⇄ Restore Real Values (1-Click)</button>
+                    <span class="restore-meta" id="excel-restore-meta">Click to rescale (÷1.20) &amp; remap</span>
                   </div>
 
-                  <div class="output-box restored-box" id="excel-restored-box">
+                  <div class="output-box waiting-box" id="excel-restored-box">
                     <div class="output-box-header">
-                      <span>Restored Output (Client-Ready)</span>
-                      <span id="excel-restored-state">RESTORED</span>
+                      <span>Local Output Preview</span>
+                      <span id="excel-restored-state">WAITING FOR LOCAL REMAP</span>
                     </div>
                     <div class="output-box-body" id="excel-restored-body">
                       <strong>Reconciliation Finding:</strong><br />
-                      <span class="tok-real">Acme Holdings GmbH</span> (<span class="tok-real">INV-2026-0412</span>) shows a <span class="tok-real">€20,000</span> variance between the booked invoice (<span class="tok-real">€142,500.00</span>) and the settled bank wire on IBAN <span class="tok-real">DE89 3704 0044 0532 0130 00</span>. Gross margin remains steady at 24.0%; recommend requesting remittance advice for the unpaid tranche.
+                      <span class="tok-twin">Nordic Craft GmbH</span> (<span class="tok-twin">INV-2026-8831</span>) shows a <span class="tok-twin">€24,000</span> variance between the booked invoice (<span class="tok-twin">€171,000.00</span>) and the settled bank wire on IBAN <span class="tok-twin">DE44 5001 0517 5407 3249 31</span>. Gross margin remains steady at <span class="tok-preserved">24.0%</span>; recommend requesting remittance advice for the unpaid tranche.
                     </div>
-                    <div class="output-box-footer">Amounts auto-rescaled (÷1.20) &amp; entities restored locally</div>
+                    <div class="output-box-footer" id="excel-restored-footer">Synthetic twin tokens active — click button to restore real values locally</div>
                   </div>
                 </div>
 
                 <div class="demo-step-nav">
-                  <span class="demo-step-hint">Click "Restore Real Values" to toggle synthetic vs. locally restored output.</span>
+                  <span class="demo-step-hint">Click "⇄ Restore Real Values (1-Click)" to rescale amounts (÷1.20) and restore real client names locally.</span>
                   <button type="button" class="btn btn-secondary btn-sm" data-switch-tab="docx">Try Legal Contract Demo →</button>
                 </div>
               </div>
@@ -1524,24 +1626,19 @@
             <div class="demo-body">
               <!-- DOCX Step 1 -->
               <div class="demo-panel active" data-demo-panel="docx" data-step-panel="1">
-                <div class="badge-row">
-                  <span class="badge badge-red">5 entities detected across 18 pages</span>
-                  <span class="badge badge-neutral">Human-in-the-loop review before export</span>
-                </div>
-
                 <div class="doc-split">
                   <div class="doc-paper">
                     <div class="doc-paper-bar">
                       <span>MSA_ApexMedical_Final_v3.docx · Section 4.2</span>
-                      <span>RAW</span>
+                      <span>RAW · STAYS ON DISK</span>
                     </div>
                     <div class="doc-paper-content">
-                      <strong>4.2 Payment &amp; Venue.</strong> <span class="tok-raw">Apex Medical LLC</span> ('Client'), represented by <span class="tok-raw">Dr. Sarah Jenkins</span>, agrees to pay <span class="tok-raw">$480,000</span> by <span class="tok-raw">March 15, 2026</span>, governed by <span class="tok-keep">Massachusetts law</span> (<span class="tok-raw">Boston, MA</span>), with late balances accruing statutory interest after 15 business days.
+                      <strong>4.2 Payment &amp; Venue.</strong> <span class="tok-raw">Apex Medical LLC</span> ('Client'), represented by <span class="tok-raw">Dr. Sarah Jenkins</span>, agrees to pay <span class="tok-raw">$480,000</span> by <span class="tok-raw">March 15, 2026</span>, governed by <span class="tok-preserved">Massachusetts law</span> (<span class="tok-raw">Boston, MA</span>), with late balances accruing statutory interest after 15 business days.
                     </div>
                   </div>
 
                   <div class="hitl-panel">
-                    <div class="hitl-header">Human-in-the-Loop Entity Checklist</div>
+                    <div class="hitl-header">Human-in-the-Loop Entity Checklist (18 pages)</div>
                     <ul class="hitl-list">
                       <li class="hitl-item">
                         <input type="checkbox" checked data-entity-key="org" id="chk-org" />
@@ -1581,7 +1678,7 @@
                       <li class="hitl-item">
                         <input type="checkbox" disabled id="chk-law" />
                         <label for="chk-law">
-                          <span class="hitl-entity">Massachusetts law (Protected)</span>
+                          <span class="hitl-entity">Massachusetts law (Preserved Logic)</span>
                           <span class="hitl-meta">JURISDICTION · Kept intact for legal accuracy</span>
                         </label>
                       </li>
@@ -1597,19 +1694,13 @@
 
               <!-- DOCX Step 2 -->
               <div class="demo-panel" data-demo-panel="docx" data-step-panel="2">
-                <div class="badge-row">
-                  <span class="badge badge-green">Jurisdiction preserved intact</span>
-                  <span class="badge badge-green">Consistent entities across 18 pages</span>
-                  <span class="badge badge-green">Consistent date shift (+40d)</span>
-                </div>
-
                 <div class="doc-paper">
                   <div class="doc-paper-bar">
                     <span>MSA_CrestlineBio_Twin.docx · Section 4.2</span>
-                    <span>SAFE FOR LLM</span>
+                    <span>SAFE FOR CLOUD LLM · ×1.20 · +40d</span>
                   </div>
                   <div class="doc-paper-content" id="docx-step2-text">
-                    <strong>4.2 Payment &amp; Venue.</strong> <span class="tok-real">Crestline Bio LLC</span> ('Client'), represented by <span class="tok-real">Dr. Hannah Brooks</span>, agrees to pay <span class="tok-real">$576,000</span> by <span class="tok-real">April 24, 2026</span>, governed by <span class="tok-keep">Massachusetts law</span> (<span class="tok-real">Denver, CO</span>), with late balances accruing statutory interest after 15 business days.
+                    <strong>4.2 Payment &amp; Venue.</strong> <span class="tok-twin">Crestline Bio LLC</span> ('Client'), represented by <span class="tok-twin">Dr. Hannah Brooks</span>, agrees to pay <span class="tok-twin">$576,000</span> by <span class="tok-twin">April 24, 2026</span>, governed by <span class="tok-preserved">Massachusetts law</span> (<span class="tok-twin">Denver, CO</span>), with late balances accruing statutory interest after 15 business days.
                   </div>
                 </div>
 
@@ -1621,44 +1712,39 @@
 
               <!-- DOCX Step 3 -->
               <div class="demo-panel" data-demo-panel="docx" data-step-panel="3">
-                <div class="badge-row">
-                  <span class="badge badge-green">1-click local restore · Ready to send to client</span>
-                  <span class="badge badge-neutral">Amounts ÷1.20 · Dates -40d</span>
-                </div>
-
                 <div class="restore-grid">
                   <div class="output-box">
                     <div class="output-box-header">
                       <span>Claude Redline (Clause 4.2 · Synthetic)</span>
-                      <span>INPUT</span>
+                      <span>CLOUD LLM RESPONSE</span>
                     </div>
-                    <div class="output-box-body">
+                    <div class="output-box-body" id="docx-step3-input">
                       <strong>Proposed Clause 4.2 Revision:</strong><br />
-                      <span class="tok-syn">Crestline Bio LLC</span> shall remit the <span class="tok-syn">$576,000</span> fee on or before <span class="tok-syn">April 24, 2026</span>, subject to written sign-off by <span class="tok-syn">Dr. Hannah Brooks</span>. Any undisputed balance unpaid after 30 calendar days shall bear interest capped under Massachusetts law (M.G.L. c. 231, § 6C).
+                      <span class="tok-twin">Crestline Bio LLC</span> shall remit the <span class="tok-twin">$576,000</span> fee on or before <span class="tok-twin">April 24, 2026</span>, subject to written sign-off by <span class="tok-twin">Dr. Hannah Brooks</span>. Any undisputed balance unpaid after 30 calendar days shall bear interest capped under <span class="tok-preserved">Massachusetts law (M.G.L. c. 231, § 6C)</span>.
                     </div>
                     <div class="output-box-footer">Generated by Claude using zero real client data</div>
                   </div>
 
                   <div class="restore-action-col">
-                    <button type="button" class="btn btn-green btn-sm" id="docx-restore-btn">Restore Real Values</button>
-                    <span class="restore-meta" id="docx-restore-meta">1-click local remap</span>
+                    <button type="button" class="btn btn-green btn-sm" id="docx-restore-btn" aria-pressed="false">⇄ Restore Real Values (1-Click)</button>
+                    <span class="restore-meta" id="docx-restore-meta">Click to rescale (÷1.20, -40d)</span>
                   </div>
 
-                  <div class="output-box restored-box" id="docx-restored-box">
+                  <div class="output-box waiting-box" id="docx-restored-box">
                     <div class="output-box-header">
-                      <span>Restored Redline (Ready for Client)</span>
-                      <span id="docx-restored-state">RESTORED</span>
+                      <span>Local Redline Preview</span>
+                      <span id="docx-restored-state">WAITING FOR LOCAL REMAP</span>
                     </div>
                     <div class="output-box-body" id="docx-restored-body">
                       <strong>Proposed Clause 4.2 Revision:</strong><br />
-                      <span class="tok-real">Apex Medical LLC</span> shall remit the <span class="tok-real">$480,000</span> fee on or before <span class="tok-real">March 15, 2026</span>, subject to written sign-off by <span class="tok-real">Dr. Sarah Jenkins</span>. Any undisputed balance unpaid after 30 calendar days shall bear interest capped under Massachusetts law (M.G.L. c. 231, § 6C).
+                      <span class="tok-twin">Crestline Bio LLC</span> shall remit the <span class="tok-twin">$576,000</span> fee on or before <span class="tok-twin">April 24, 2026</span>, subject to written sign-off by <span class="tok-twin">Dr. Hannah Brooks</span>. Any undisputed balance unpaid after 30 calendar days shall bear interest capped under <span class="tok-preserved">Massachusetts law (M.G.L. c. 231, § 6C)</span>.
                     </div>
-                    <div class="output-box-footer">Entities, dates (-40d) &amp; amounts (÷1.20) restored locally — ready to send to client</div>
+                    <div class="output-box-footer" id="docx-restored-footer">Synthetic twin tokens active — click button to restore real values locally</div>
                   </div>
                 </div>
 
                 <div class="demo-step-nav">
-                  <span class="demo-step-hint">Click "Restore Real Values" to toggle synthetic vs. client-ready redline.</span>
+                  <span class="demo-step-hint">Click "⇄ Restore Real Values (1-Click)" to rescale fee (÷1.20), shift date (-40d), and restore real client names.</span>
                   <a href="#founding" class="btn btn-primary btn-sm">Reserve Founding Spot ($39) →</a>
                 </div>
               </div>
@@ -1727,11 +1813,11 @@
                 <td class="col-localtwin"><span class="comp-good">Never</span> — 0 bytes of raw data leave your machine.</td>
               </tr>
               <tr>
-                <td class="col-criterion">Safe under strict NDA / client "No-AI" clause?</td>
-                <td><span class="comp-warn">Grey area</span> — violates strict "no third-party AI upload" terms.</td>
-                <td><span class="comp-warn">Requires client sign-off</span> on AWS sub-processor &amp; BAA/DPA.</td>
-                <td><span class="comp-bad">No</span> — client files enter M365 AI processing scope.</td>
-                <td class="col-localtwin"><span class="comp-good">Yes</span> — LLMs only ever see synthetic, non-identifying math &amp; names.</td>
+                <td class="col-criterion">Raw client PII or exact figures sent to AI vendor?</td>
+                <td><span class="comp-bad">Yes</span> — real names, IBANs &amp; exact deal amounts hit Anthropic APIs.</td>
+                <td><span class="comp-bad">Yes</span> — unmasked PII &amp; exact figures sent to AWS sub-processors.</td>
+                <td><span class="comp-bad">Yes</span> — full unredacted sheets &amp; contracts enter M365 AI context.</td>
+                <td class="col-localtwin"><span class="comp-good">Never</span> — cloud LLMs only see synthetic twins &amp; scaled math; raw identifiers stay on disk.</td>
               </tr>
               <tr>
                 <td class="col-criterion">Cost &amp; setup</td>
@@ -1760,7 +1846,7 @@
     <!-- 5. ZERO-NETWORK PROOF -->
     <section id="zero-network" class="section-dark">
       <div class="container">
-        <div class="section-eyebrow">Cryptographic &amp; Network Guarantees</div>
+        <div class="section-eyebrow">Local Execution &amp; Network Guarantees</div>
         <h2 class="section-title">Zero-Network Proof</h2>
         <p class="section-subtitle">Don't trust a privacy policy. Verify the binary yourself in 30 seconds.</p>
 
@@ -1791,7 +1877,7 @@
       <div class="container">
         <div class="section-eyebrow">Founding Batch · Limited Early Access</div>
         <h2 class="section-title">Lock a Founding License before public v1 launch</h2>
-        <p class="section-subtitle">We are onboarding 5 founding practitioners first to tailor v1 parsing around real-world Excel models, legal contracts, and CPA workpapers.</p>
+        <p class="section-subtitle">We are onboarding 5 founding practitioners first to tailor v1 parsing around real-world Excel models, DOCX contracts, and digital PDF workpapers.</p>
 
         <div class="founding-grid">
           <!-- Left Offer Card -->
@@ -1807,7 +1893,7 @@
               </li>
               <li>
                 <span class="check-mark">[✓]</span>
-                <span><strong>Priority template support in v1:</strong> send us one anonymized structure of your Excel workbook or contract format and we will verify 100% compatibility before delivery.</span>
+                <span><strong>Optional blank-layout tuning:</strong> share an empty, header-only Excel/DOCX skeleton (zero client data) if you want custom formula/clause rules tuned before launch.</span>
               </li>
               <li>
                 <span class="check-mark">[✓]</span>
@@ -1835,11 +1921,11 @@
                     </label>
                     <label class="radio-option">
                       <input type="radio" name="selected_format" value="docx_pdf" required />
-                      <span>Legal / CPA DOCX &amp; PDF</span>
+                      <span>Legal / CPA DOCX &amp; Digital PDF <span class="format-hint">(text PDFs, no scans)</span></span>
                     </label>
                     <label class="radio-option">
                       <input type="radio" name="selected_format" value="both" required />
-                      <span>Both</span>
+                      <span>Both (Excel/CSV + DOCX &amp; Digital PDF)</span>
                     </label>
                   </div>
                 </div>
@@ -1855,52 +1941,25 @@
                 </div>
 
                 <button type="submit" class="btn btn-primary" style="width: 100%;">Reserve Founding Spot ($39)</button>
-                <p class="form-note">No charge on this step. Confirm your Card / Business Invoice request on Step 2.</p>
+                <p class="form-note">$0 charged today. Choose Card Checkout or Firm Expense PDF Invoice on Step 2.</p>
               </form>
             </div>
 
             <!-- STEP 2 -->
             <div id="form-step-2" class="hidden">
-              <div class="form-step-tag">Step 2 of 2 · Payment Lock</div>
-              <h3>Spot Reserved — Complete Founding Lock ($39)</h3>
+              <div class="form-step-tag">Step 2 of 2 · Lock $39 Founding Rate</div>
+              <h3>Spot Reserved — Confirm Billing Preference ($39)</h3>
 
               <div class="reserved-summary" id="reserved-summary"></div>
 
-              <!-- Option 1: Crypto (temporarily hidden until wallet addresses are configured) -->
-              <div class="payment-option hidden" id="crypto-payment-option" aria-hidden="true">
-                <h4>Option 1: Instant Lock — USDC / USDT ($39)</h4>
-                <p>Send $39 USDC or USDT to lock your Founding seat immediately, then paste your transaction hash below.</p>
-
-                <div class="wallet-row">
-                  <span class="wallet-label">USDC (Base / Arbitrum — EVM)</span>
-                  <div class="wallet-copy-box">
-                    <div class="wallet-addr" id="wallet-evm-display"></div>
-                    <button type="button" class="btn btn-secondary btn-sm" data-copy-target="wallet-evm-display">Copy</button>
-                  </div>
-                </div>
-
-                <div class="wallet-row">
-                  <span class="wallet-label">USDT (TRC-20)</span>
-                  <div class="wallet-copy-box">
-                    <div class="wallet-addr" id="wallet-trc20-display"></div>
-                    <button type="button" class="btn btn-secondary btn-sm" data-copy-target="wallet-trc20-display">Copy</button>
-                  </div>
-                </div>
-
-                <div class="tx-row">
-                  <input type="text" id="tx-hash-input" class="text-input" placeholder="Paste tx hash" aria-label="Paste transaction hash" />
-                  <button type="button" class="btn btn-primary btn-sm" id="confirm-crypto-btn" style="white-space: nowrap;">Confirm Crypto Payment</button>
-                </div>
-                <div class="form-error" id="crypto-error" role="alert" style="margin-top: 10px; margin-bottom: 0;"></div>
-                <div class="status-box" id="crypto-status"></div>
-              </div>
-
-              <!-- Card / Business Invoice -->
               <div class="payment-option">
-                <h4>Card / Business Invoice ($39)</h4>
-                <p>Lock your $39 Founding License rate now. We will email you a standard corporate invoice or card checkout link for expense reimbursement.</p>
-                <button type="button" class="btn btn-primary" id="invoice-intent-btn" style="width: 100%;">Card / Business Invoice ($39) — lock my founding price</button>
-                <div class="status-box" id="invoice-status"></div>
+                <h4>Pay Only When v1 Ships ($0 Charged Today)</h4>
+                <p>Select how you prefer to settle your one-time $39 Founding License once the macOS &amp; Windows v1 desktop build is ready for delivery:</p>
+                <div class="step2-actions">
+                  <button type="button" class="btn btn-primary" id="card-checkout-btn" data-billing-intent="card_checkout">Send Card Checkout Link ($39 — Personal / Solo Card)</button>
+                  <button type="button" class="btn btn-secondary" id="firm-invoice-btn" data-billing-intent="firm_invoice">Request Firm Expense Invoice ($39 — PDF Invoice)</button>
+                </div>
+                <div class="status-box" id="invoice-status" role="status"></div>
               </div>
             </div>
           </div>
@@ -1911,17 +1970,18 @@
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <span>LocalTwin · 100% Offline Desktop Synthetic Data Utility</span>
-      <span>Zero cloud uploads · Zero telemetry · Airplane Mode verified</span>
+    <div class="container">
+      <div class="footer-inner">
+        <span>LocalTwin · 100% Offline Desktop Synthetic Data Utility</span>
+        <span>Zero cloud uploads · Zero telemetry · Airplane Mode verified</span>
+      </div>
+      <p class="footer-disclaimer">LocalTwin is a local data-minimization utility and does not constitute legal advice; review client engagement terms where AI assistance is restricted.</p>
     </div>
   </footer>
 
   <script>
     const CONFIG = {
-      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbw-wB1g5kjfKli3IojNswCOIDSao1orW7ONsAi_lBDNm-uV5-cZUJH5yJ34iy5jSKDI/exec",
-      CRYPTO_WALLET_EVM: "REPLACE_WITH_YOUR_USDC_BASE_OR_ARBITRUM_ADDRESS",
-      CRYPTO_WALLET_TRC20: "REPLACE_WITH_YOUR_USDT_TRC20_ADDRESS"
+      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbw-wB1g5kjfKli3IojNswCOIDSao1orW7ONsAi_lBDNm-uV5-cZUJH5yJ34iy5jSKDI/exec"
     };
 
     (function () {
@@ -1936,8 +1996,8 @@
         email: "",
         selectedFormat: "",
         painNote: "",
-        excelRestored: true,
-        docxRestored: true,
+        excelRestored: false,
+        docxRestored: false,
         firedStep3: { excel: false, docx: false }
       };
 
@@ -1973,12 +2033,6 @@
           // Never interrupt user experience
         }
       }
-
-      // --- Wallet Address Population ---
-      const evmEl = document.getElementById("wallet-evm-display");
-      const trcEl = document.getElementById("wallet-trc20-display");
-      if (evmEl) evmEl.textContent = CONFIG.CRYPTO_WALLET_EVM;
-      if (trcEl) trcEl.textContent = CONFIG.CRYPTO_WALLET_TRC20;
 
       // --- Demo Tab Switching ---
       const tabButtons = document.querySelectorAll(".demo-tab-btn");
@@ -2030,8 +2084,9 @@
           p.classList.toggle("active", p.getAttribute("data-step-panel") === String(stepNum));
         });
 
-        if (demoName === "docx" && String(stepNum) === "2") {
-          renderDocxStep2();
+        if (demoName === "docx") {
+          if (String(stepNum) === "2") renderDocxStep2();
+          if (String(stepNum) === "3") renderDocxStep3();
         }
 
         if (String(stepNum) === "3" && !state.firedStep3[demoName]) {
@@ -2055,31 +2110,41 @@
         });
       });
 
-      // --- Human-in-the-loop Checkboxes (DOCX Step 1 -> Step 2 live reflection) ---
+      // --- Human-in-the-loop Checkboxes (DOCX Step 1 -> Step 2 & Step 3 live reflection) ---
+      function getDocxChecks() {
+        const orgEl = document.getElementById("chk-org");
+        const personEl = document.getElementById("chk-person");
+        const amountEl = document.getElementById("chk-amount");
+        const dateEl = document.getElementById("chk-date");
+        const cityEl = document.getElementById("chk-city");
+        return {
+          org: orgEl ? orgEl.checked : true,
+          person: personEl ? personEl.checked : true,
+          amount: amountEl ? amountEl.checked : true,
+          date: dateEl ? dateEl.checked : true,
+          city: cityEl ? cityEl.checked : true
+        };
+      }
+
       function renderDocxStep2() {
         const container = document.getElementById("docx-step2-text");
         if (!container) return;
 
-        const orgChecked = document.getElementById("chk-org").checked;
-        const personChecked = document.getElementById("chk-person").checked;
-        const amountChecked = document.getElementById("chk-amount").checked;
-        const dateChecked = document.getElementById("chk-date").checked;
-        const cityChecked = document.getElementById("chk-city").checked;
-
-        const orgHtml = orgChecked
-          ? '<span class="tok-real">Crestline Bio LLC</span>'
+        const c = getDocxChecks();
+        const orgHtml = c.org
+          ? '<span class="tok-twin">Crestline Bio LLC</span>'
           : '<span class="tok-raw">Apex Medical LLC</span>';
-        const personHtml = personChecked
-          ? '<span class="tok-real">Dr. Hannah Brooks</span>'
+        const personHtml = c.person
+          ? '<span class="tok-twin">Dr. Hannah Brooks</span>'
           : '<span class="tok-raw">Dr. Sarah Jenkins</span>';
-        const amountHtml = amountChecked
-          ? '<span class="tok-real">$576,000</span>'
+        const amountHtml = c.amount
+          ? '<span class="tok-twin">$576,000</span>'
           : '<span class="tok-raw">$480,000</span>';
-        const dateHtml = dateChecked
-          ? '<span class="tok-real">April 24, 2026</span>'
+        const dateHtml = c.date
+          ? '<span class="tok-twin">April 24, 2026</span>'
           : '<span class="tok-raw">March 15, 2026</span>';
-        const cityHtml = cityChecked
-          ? '<span class="tok-real">Denver, CO</span>'
+        const cityHtml = c.city
+          ? '<span class="tok-twin">Denver, CO</span>'
           : '<span class="tok-raw">Boston, MA</span>';
 
         container.innerHTML =
@@ -2091,44 +2156,58 @@
           amountHtml +
           " by " +
           dateHtml +
-          ', governed by <span class="tok-keep">Massachusetts law</span> (' +
+          ', governed by <span class="tok-preserved">Massachusetts law</span> (' +
           cityHtml +
           "), with late balances accruing statutory interest after 15 business days.";
       }
-
-      document.querySelectorAll("[data-entity-key]").forEach(function (chk) {
-        chk.addEventListener("change", renderDocxStep2);
-      });
 
       // --- Step 3 Interactive Restore Buttons ---
       const excelRestoreBtn = document.getElementById("excel-restore-btn");
       const excelRestoredBody = document.getElementById("excel-restored-body");
       const excelRestoredBox = document.getElementById("excel-restored-box");
       const excelRestoredState = document.getElementById("excel-restored-state");
+      const excelRestoredFooter = document.getElementById("excel-restored-footer");
       const excelRestoreMeta = document.getElementById("excel-restore-meta");
 
-      const EXCEL_REAL_HTML =
-        '<strong>Reconciliation Finding:</strong><br />' +
-        '<span class="tok-real">Acme Holdings GmbH</span> (<span class="tok-real">INV-2026-0412</span>) shows a <span class="tok-real">€20,000</span> variance between the booked invoice (<span class="tok-real">€142,500.00</span>) and the settled bank wire on IBAN <span class="tok-real">DE89 3704 0044 0532 0130 00</span>. Gross margin remains steady at 24.0%; recommend requesting remittance advice for the unpaid tranche.';
+      const EXCEL_WAITING_HTML =
+        "<strong>Reconciliation Finding:</strong><br />" +
+        '<span class="tok-twin">Nordic Craft GmbH</span> (<span class="tok-twin">INV-2026-8831</span>) shows a <span class="tok-twin">€24,000</span> variance between the booked invoice (<span class="tok-twin">€171,000.00</span>) and the settled bank wire on IBAN <span class="tok-twin">DE44 5001 0517 5407 3249 31</span>. Gross margin remains steady at <span class="tok-preserved">24.0%</span>; recommend requesting remittance advice for the unpaid tranche.';
 
-      const EXCEL_SYN_HTML =
-        '<strong>Reconciliation Finding (Pre-Restore):</strong><br />' +
-        '<span class="tok-syn">Nordic Craft GmbH</span> (<span class="tok-syn">INV-2026-8831</span>) shows a <span class="tok-syn">€24,000</span> variance between the booked invoice (<span class="tok-syn">€171,000.00</span>) and the settled bank wire on IBAN <span class="tok-syn">DE44 5001 0517 5407 3249 31</span>. Gross margin remains steady at 24.0%; recommend requesting remittance advice for the unpaid tranche.';
+      const EXCEL_RESTORED_HTML =
+        "<strong>Reconciliation Finding:</strong><br />" +
+        '<span class="tok-restored">Acme Holdings GmbH</span> (<span class="tok-restored">INV-2026-0412</span>) shows a <span class="tok-restored">€20,000</span> variance between the booked invoice (<span class="tok-restored">€142,500.00</span>) and the settled bank wire on IBAN <span class="tok-restored">DE89 3704 0044 0532 0130 00</span>. Gross margin remains steady at <span class="tok-preserved">24.0%</span>; recommend requesting remittance advice for the unpaid tranche.';
+
+      function renderExcelStep3() {
+        if (!excelRestoredBox || !excelRestoredBody) return;
+        if (state.excelRestored) {
+          excelRestoredBody.innerHTML = EXCEL_RESTORED_HTML;
+          excelRestoredBox.classList.remove("waiting-box");
+          excelRestoredBox.classList.add("restored-box");
+          if (excelRestoredState) excelRestoredState.textContent = "RESTORED LOCALLY";
+          if (excelRestoredFooter) {
+            excelRestoredFooter.textContent =
+              "Amounts rescaled (÷1.20) & real client entities restored locally · 0 cloud calls";
+          }
+          if (excelRestoreMeta) excelRestoreMeta.textContent = "Restored in 0.3 ms · click to toggle";
+          if (excelRestoreBtn) excelRestoreBtn.setAttribute("aria-pressed", "true");
+        } else {
+          excelRestoredBody.innerHTML = EXCEL_WAITING_HTML;
+          excelRestoredBox.classList.remove("restored-box");
+          excelRestoredBox.classList.add("waiting-box");
+          if (excelRestoredState) excelRestoredState.textContent = "WAITING FOR LOCAL REMAP";
+          if (excelRestoredFooter) {
+            excelRestoredFooter.textContent =
+              "Synthetic twin tokens active — click button to restore real values locally";
+          }
+          if (excelRestoreMeta) excelRestoreMeta.textContent = "Click to rescale (÷1.20) & remap";
+          if (excelRestoreBtn) excelRestoreBtn.setAttribute("aria-pressed", "false");
+        }
+      }
 
       if (excelRestoreBtn) {
         excelRestoreBtn.addEventListener("click", function () {
           state.excelRestored = !state.excelRestored;
-          if (state.excelRestored) {
-            excelRestoredBody.innerHTML = EXCEL_REAL_HTML;
-            excelRestoredBox.classList.add("restored-box");
-            excelRestoredState.textContent = "RESTORED";
-            excelRestoreMeta.textContent = "Restored locally (0.3 ms)";
-          } else {
-            excelRestoredBody.innerHTML = EXCEL_SYN_HTML;
-            excelRestoredBox.classList.remove("restored-box");
-            excelRestoredState.textContent = "SYNTHETIC";
-            excelRestoreMeta.textContent = "Click to restore values";
-          }
+          renderExcelStep3();
           if (!state.firedStep3.excel) {
             state.firedStep3.excel = true;
             trackEvent("demo_step_3", {
@@ -2140,33 +2219,92 @@
       }
 
       const docxRestoreBtn = document.getElementById("docx-restore-btn");
+      const docxStep3Input = document.getElementById("docx-step3-input");
       const docxRestoredBody = document.getElementById("docx-restored-body");
       const docxRestoredBox = document.getElementById("docx-restored-box");
       const docxRestoredState = document.getElementById("docx-restored-state");
+      const docxRestoredFooter = document.getElementById("docx-restored-footer");
       const docxRestoreMeta = document.getElementById("docx-restore-meta");
 
-      const DOCX_REAL_HTML =
-        '<strong>Proposed Clause 4.2 Revision:</strong><br />' +
-        '<span class="tok-real">Apex Medical LLC</span> shall remit the <span class="tok-real">$480,000</span> fee on or before <span class="tok-real">March 15, 2026</span>, subject to written sign-off by <span class="tok-real">Dr. Sarah Jenkins</span>. Any undisputed balance unpaid after 30 calendar days shall bear interest capped under Massachusetts law (M.G.L. c. 231, § 6C).';
+      function buildDocxRedlineHtml(restored) {
+        const c = getDocxChecks();
+        let orgToken, amountToken, dateToken, personToken;
 
-      const DOCX_SYN_HTML =
-        '<strong>Proposed Clause 4.2 Revision (Pre-Restore):</strong><br />' +
-        '<span class="tok-syn">Crestline Bio LLC</span> shall remit the <span class="tok-syn">$576,000</span> fee on or before <span class="tok-syn">April 24, 2026</span>, subject to written sign-off by <span class="tok-syn">Dr. Hannah Brooks</span>. Any undisputed balance unpaid after 30 calendar days shall bear interest capped under Massachusetts law (M.G.L. c. 231, § 6C).';
+        if (restored) {
+          orgToken = '<span class="tok-restored">Apex Medical LLC</span>';
+          amountToken = '<span class="tok-restored">$480,000</span>';
+          dateToken = '<span class="tok-restored">March 15, 2026</span>';
+          personToken = '<span class="tok-restored">Dr. Sarah Jenkins</span>';
+        } else {
+          orgToken = c.org
+            ? '<span class="tok-twin">Crestline Bio LLC</span>'
+            : '<span class="tok-raw">Apex Medical LLC</span>';
+          amountToken = c.amount
+            ? '<span class="tok-twin">$576,000</span>'
+            : '<span class="tok-raw">$480,000</span>';
+          dateToken = c.date
+            ? '<span class="tok-twin">April 24, 2026</span>'
+            : '<span class="tok-raw">March 15, 2026</span>';
+          personToken = c.person
+            ? '<span class="tok-twin">Dr. Hannah Brooks</span>'
+            : '<span class="tok-raw">Dr. Sarah Jenkins</span>';
+        }
+
+        return (
+          "<strong>Proposed Clause 4.2 Revision:</strong><br />" +
+          orgToken +
+          " shall remit the " +
+          amountToken +
+          " fee on or before " +
+          dateToken +
+          ", subject to written sign-off by " +
+          personToken +
+          '. Any undisputed balance unpaid after 30 calendar days shall bear interest capped under <span class="tok-preserved">Massachusetts law (M.G.L. c. 231, § 6C)</span>.'
+        );
+      }
+
+      function renderDocxStep3() {
+        if (docxStep3Input) {
+          docxStep3Input.innerHTML = buildDocxRedlineHtml(false);
+        }
+        if (!docxRestoredBox || !docxRestoredBody) return;
+
+        if (state.docxRestored) {
+          docxRestoredBody.innerHTML = buildDocxRedlineHtml(true);
+          docxRestoredBox.classList.remove("waiting-box");
+          docxRestoredBox.classList.add("restored-box");
+          if (docxRestoredState) docxRestoredState.textContent = "RESTORED LOCALLY";
+          if (docxRestoredFooter) {
+            docxRestoredFooter.textContent =
+              "Fee rescaled (÷1.20), date shifted (-40d) & real client names restored locally";
+          }
+          if (docxRestoreMeta) docxRestoreMeta.textContent = "Restored in 0.2 ms · click to toggle";
+          if (docxRestoreBtn) docxRestoreBtn.setAttribute("aria-pressed", "true");
+        } else {
+          docxRestoredBody.innerHTML = buildDocxRedlineHtml(false);
+          docxRestoredBox.classList.remove("restored-box");
+          docxRestoredBox.classList.add("waiting-box");
+          if (docxRestoredState) docxRestoredState.textContent = "WAITING FOR LOCAL REMAP";
+          if (docxRestoredFooter) {
+            docxRestoredFooter.textContent =
+              "Synthetic twin tokens active — click button to restore real values locally";
+          }
+          if (docxRestoreMeta) docxRestoreMeta.textContent = "Click to rescale (÷1.20, -40d)";
+          if (docxRestoreBtn) docxRestoreBtn.setAttribute("aria-pressed", "false");
+        }
+      }
+
+      document.querySelectorAll("[data-entity-key]").forEach(function (chk) {
+        chk.addEventListener("change", function () {
+          renderDocxStep2();
+          renderDocxStep3();
+        });
+      });
 
       if (docxRestoreBtn) {
         docxRestoreBtn.addEventListener("click", function () {
           state.docxRestored = !state.docxRestored;
-          if (state.docxRestored) {
-            docxRestoredBody.innerHTML = DOCX_REAL_HTML;
-            docxRestoredBox.classList.add("restored-box");
-            docxRestoredState.textContent = "RESTORED";
-            docxRestoreMeta.textContent = "Restored locally (0.2 ms)";
-          } else {
-            docxRestoredBody.innerHTML = DOCX_SYN_HTML;
-            docxRestoredBox.classList.remove("restored-box");
-            docxRestoredState.textContent = "SYNTHETIC";
-            docxRestoreMeta.textContent = "Click to restore values";
-          }
+          renderDocxStep3();
           if (!state.firedStep3.docx) {
             state.firedStep3.docx = true;
             trackEvent("demo_step_3", {
@@ -2185,11 +2323,13 @@
       const reservedSummary = document.getElementById("reserved-summary");
 
       function showError(el, msg) {
+        if (!el) return;
         el.textContent = msg;
         el.classList.add("visible");
       }
 
       function clearError(el) {
+        if (!el) return;
         el.textContent = "";
         el.classList.remove("visible");
       }
@@ -2231,115 +2371,68 @@
 
           const formatLabels = {
             excel_csv: "Financial Excel / CSV",
-            docx_pdf: "Legal / CPA DOCX & PDF",
-            both: "Both (Excel/CSV + DOCX/PDF)"
+            docx_pdf: "Legal / CPA DOCX & Digital PDF",
+            both: "Both (Excel/CSV + DOCX & Digital PDF)"
           };
 
-          reservedSummary.textContent =
-            "Reserved for: " + email + " · Format: " + (formatLabels[selectedFormat] || selectedFormat);
+          if (reservedSummary) {
+            reservedSummary.textContent =
+              "Reserved for: " + email + " · Format: " + (formatLabels[selectedFormat] || selectedFormat);
+          }
 
-          step1Box.classList.add("hidden");
-          step2Box.classList.remove("hidden");
+          if (step1Box) step1Box.classList.add("hidden");
+          if (step2Box) step2Box.classList.remove("hidden");
         });
       }
 
-      // --- Copy Wallet Buttons ---
-      document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const targetId = btn.getAttribute("data-copy-target");
-          const targetEl = document.getElementById(targetId);
-          if (!targetEl) return;
-          const textToCopy = targetEl.textContent.trim();
-
-          function markCopied() {
-            const orig = btn.textContent;
-            btn.textContent = "Copied";
-            setTimeout(function () {
-              btn.textContent = orig;
-            }, 1600);
-          }
-
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(textToCopy).then(markCopied).catch(function () {
-              fallbackCopy(textToCopy, markCopied);
-            });
-          } else {
-            fallbackCopy(textToCopy, markCopied);
-          }
-        });
-      });
-
-      function fallbackCopy(text, onDone) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand("copy");
-          onDone();
-        } catch (err) {
-          // Ignore clipboard errors
-        }
-        document.body.removeChild(ta);
-      }
-
-      // --- Step 2 Option 1: Crypto TX Confirmation ---
-      const confirmCryptoBtn = document.getElementById("confirm-crypto-btn");
-      const txHashInput = document.getElementById("tx-hash-input");
-      const cryptoError = document.getElementById("crypto-error");
-      const cryptoStatus = document.getElementById("crypto-status");
-
-      if (confirmCryptoBtn) {
-        confirmCryptoBtn.addEventListener("click", function () {
-          clearError(cryptoError);
-          const txHash = txHashInput ? txHashInput.value.trim() : "";
-          if (!txHash || txHash.length < 8) {
-            showError(cryptoError, "Please paste a valid transaction hash before confirming.");
-            return;
-          }
-
-          trackEvent("crypto_tx", {
-            selected_format: state.selectedFormat,
-            email: state.email,
-            payment_status: "crypto_tx_submitted",
-            tx_hash_or_note: txHash
-          });
-
-          cryptoStatus.textContent =
-            "Transaction hash recorded (" +
-            txHash.slice(0, 18) +
-            (txHash.length > 18 ? "..." : "") +
-            "). We will verify on-chain and email your Founding confirmation to " +
-            state.email +
-            ".";
-          cryptoStatus.classList.add("visible");
-          confirmCryptoBtn.disabled = true;
-          confirmCryptoBtn.textContent = "Submitted";
-        });
-      }
-
-      // --- Step 2 Option 2: Card / Invoice Intent ---
-      const invoiceBtn = document.getElementById("invoice-intent-btn");
+      // --- Step 2 B2B Billing Intent Actions (Card Checkout vs. Firm PDF Invoice) ---
+      const cardCheckoutBtn = document.getElementById("card-checkout-btn");
+      const firmInvoiceBtn = document.getElementById("firm-invoice-btn");
       const invoiceStatus = document.getElementById("invoice-status");
 
-      if (invoiceBtn) {
-        invoiceBtn.addEventListener("click", function () {
-          trackEvent("invoice_intent", {
-            selected_format: state.selectedFormat,
-            email: state.email,
-            payment_status: "invoice_requested",
-            tx_hash_or_note: "Card / Business Invoice ($39) requested"
-          });
+      function submitBillingIntent(intentType) {
+        const isCard = intentType === "card_checkout";
+        const noteText = isCard
+          ? "card_checkout — Send Card Checkout Link ($39 — Personal / Solo Card)"
+          : "firm_invoice — Request Firm Expense Invoice ($39 — PDF Invoice)";
 
+        trackEvent("invoice_intent", {
+          selected_format: state.selectedFormat,
+          email: state.email,
+          payment_status: intentType,
+          tx_hash_or_note: noteText
+        });
+
+        if (invoiceStatus) {
+          const methodLabel = isCard ? "Personal / Solo Card checkout link" : "Firm Expense PDF Invoice";
           invoiceStatus.textContent =
-            "Founding price ($39) locked. We will send a Card / Business Invoice link directly to " +
+            "Confirmed: Your seat in the 5-spot Founding Batch is reserved at $39 (" +
+            methodLabel +
+            "). $0 charged today — payment is collected only when your macOS & Windows v1 build is delivered to " +
             state.email +
-            " within 24 hours.";
+            ".";
           invoiceStatus.classList.add("visible");
-          invoiceBtn.disabled = true;
-          invoiceBtn.textContent = "Invoice Request Recorded";
+        }
+
+        if (cardCheckoutBtn) {
+          cardCheckoutBtn.disabled = true;
+          if (isCard) cardCheckoutBtn.textContent = "✓ Card Checkout Link Locked ($39)";
+        }
+        if (firmInvoiceBtn) {
+          firmInvoiceBtn.disabled = true;
+          if (!isCard) firmInvoiceBtn.textContent = "✓ Firm Expense Invoice Locked ($39)";
+        }
+      }
+
+      if (cardCheckoutBtn) {
+        cardCheckoutBtn.addEventListener("click", function () {
+          submitBillingIntent("card_checkout");
+        });
+      }
+
+      if (firmInvoiceBtn) {
+        firmInvoiceBtn.addEventListener("click", function () {
+          submitBillingIntent("firm_invoice");
         });
       }
     })();
