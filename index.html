@@ -1217,6 +1217,58 @@
       overflow-wrap: anywhere;
     }
 
+    .archive-card {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 32px;
+      max-width: 780px;
+    }
+
+    .archive-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--graphite-800);
+      margin-bottom: 16px;
+    }
+
+    .archive-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--graphite-500);
+      flex-shrink: 0;
+    }
+
+    .archive-card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--graphite-950);
+    }
+
+    .archive-card p {
+      margin: 0 0 18px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--graphite-600);
+    }
+
+    .archive-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -1322,8 +1374,12 @@
         width: 100%;
       }
       .offer-card,
-      .form-card {
+      .form-card,
+      .archive-card {
         padding: 20px 16px;
+      }
+      .archive-actions .btn {
+        width: 100%;
       }
     }
   </style>
@@ -1336,7 +1392,7 @@
       <a href="#top" class="brand">
         <span class="brand-mark">LT</span>
         <span>LocalTwin</span>
-        <span class="brand-tag">OFFLINE v1</span>
+        <span class="brand-tag">ARCHIVED DEMO</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#demo">Interactive Demo</a>
@@ -1344,7 +1400,7 @@
         <a href="#comparison">Comparison</a>
         <a href="#zero-network">Zero-Network Proof</a>
       </nav>
-      <a href="#founding" class="header-cta">Claim Founding Spot — $39</a>
+      <a href="#founding" class="header-cta">Archived · Gate-0</a>
     </div>
   </header>
 
@@ -1355,15 +1411,15 @@
       <div class="container">
         <div class="hero-badge">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>100% OFFLINE DESKTOP APP · ZERO NETWORK CALLS · RUNS IN AIRPLANE MODE</span>
+          <span>100% OFFLINE DESKTOP ARCHITECTURE · ZERO NETWORK CALLS · RUNS IN AIRPLANE MODE</span>
         </div>
         <h1>Use Claude &amp; ChatGPT on NDA-locked files — without raw client data ever leaving your laptop.</h1>
         <h2>Replace client names, IBANs, amounts, and IDs with structurally valid synthetic twins locally. Keep every Excel formula and contract cross-reference intact — then restore real values in 1 click.</h2>
         <div class="hero-actions">
-          <a href="#founding" class="btn btn-primary">Claim 1 of 5 Founding Spots — $39</a>
-          <a href="#demo" class="btn btn-secondary">Try Interactive Demo ↓</a>
+          <a href="#demo" class="btn btn-primary">Try Interactive Demo ↓</a>
+          <a href="#founding" class="btn btn-secondary">Founding Batch Closed · Archive Note</a>
         </div>
-        <p class="hero-caption">Built for solo attorneys, boutique CPAs, and independent analysts under strict NDA.</p>
+        <p class="hero-caption">Interactive client-side architecture demo · Designed for NDA-locked spreadsheets &amp; contracts.</p>
       </div>
     </section>
 
@@ -1745,7 +1801,7 @@
 
                 <div class="demo-step-nav">
                   <span class="demo-step-hint">Click "⇄ Restore Real Values (1-Click)" to rescale fee (÷1.20), shift date (-40d), and restore real client names.</span>
-                  <a href="#founding" class="btn btn-primary btn-sm">Reserve Founding Spot ($39) →</a>
+                  <a href="#founding" class="btn btn-secondary btn-sm">Project Status (Archived) →</a>
                 </div>
               </div>
             </div>
@@ -1872,96 +1928,23 @@
       </div>
     </section>
 
-    <!-- 6. FOUNDING BATCH + 2-STEP FORM -->
+    <!-- 6. ARCHIVED PROJECT STATUS (GATE-0 CONCLUDED) -->
     <section id="founding" class="section-subtle">
       <div class="container">
-        <div class="section-eyebrow">Founding Batch · Limited Early Access</div>
-        <h2 class="section-title">Lock a Founding License before public v1 launch</h2>
-        <p class="section-subtitle">We are onboarding 5 founding practitioners first to tailor v1 parsing around real-world Excel models, DOCX contracts, and digital PDF workpapers.</p>
+        <div class="section-eyebrow">Project Status · Archived Dec 2026</div>
+        <h2 class="section-title">Founding Batch Closed · Archived Architecture Demo</h2>
+        <p class="section-subtitle">Gate-0 demand validation has concluded. Active lead registration and email collection are permanently disabled.</p>
 
-        <div class="founding-grid">
-          <!-- Left Offer Card -->
-          <div class="offer-card">
-            <div class="spots-badge">● 5 of 5 founding spots left</div>
-            <h3 class="offer-title">Founding License — $39 one-time</h3>
-            <p class="offer-strike">Regular after launch: $29/month</p>
-
-            <ul class="offer-list">
-              <li>
-                <span class="check-mark">[✓]</span>
-                <span><strong>Lifetime v1 desktop license</strong> for macOS (Apple Silicon &amp; Intel) and Windows — no recurring subscription.</span>
-              </li>
-              <li>
-                <span class="check-mark">[✓]</span>
-                <span><strong>Optional blank-layout tuning:</strong> share an empty, header-only Excel/DOCX skeleton (zero client data) if you want custom formula/clause rules tuned before launch.</span>
-              </li>
-              <li>
-                <span class="check-mark">[✓]</span>
-                <span><strong>100% 14-day money-back guarantee:</strong> if LocalTwin fails your own Airplane Mode test or breaks your spreadsheet formulas, full refund — no questions asked.</span>
-              </li>
-            </ul>
+        <div class="archive-card" role="status">
+          <div class="archive-badge">
+            <span class="archive-badge-dot" aria-hidden="true"></span>
+            <span>Founding Batch Closed · Archived Architecture Demo</span>
           </div>
-
-          <!-- Right 2-Step Form Card -->
-          <div class="form-card">
-            <!-- STEP 1 -->
-            <div id="form-step-1">
-              <div class="form-step-tag">Step 1 of 2 · Reserve Spot</div>
-              <h3>Reserve your $39 Founding License</h3>
-
-              <div class="form-error" id="step1-error" role="alert"></div>
-
-              <form id="lead-form" novalidate>
-                <div class="field-group">
-                  <span class="field-label">Primary file type <span class="required-star">*</span></span>
-                  <div class="radio-stack">
-                    <label class="radio-option">
-                      <input type="radio" name="selected_format" value="excel_csv" required />
-                      <span>Financial Excel / CSV</span>
-                    </label>
-                    <label class="radio-option">
-                      <input type="radio" name="selected_format" value="docx_pdf" required />
-                      <span>Legal / CPA DOCX &amp; Digital PDF <span class="format-hint">(text PDFs, no scans)</span></span>
-                    </label>
-                    <label class="radio-option">
-                      <input type="radio" name="selected_format" value="both" required />
-                      <span>Both (Excel/CSV + DOCX &amp; Digital PDF)</span>
-                    </label>
-                  </div>
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="work-email">Work email <span class="required-star">*</span></label>
-                  <input type="email" id="work-email" name="email" class="text-input" placeholder="you@firm.com" required autocomplete="email" />
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="pain-note">What breaks when you try to anonymize today? <span style="font-weight:400; color: var(--graphite-500);">(optional)</span></label>
-                  <input type="text" id="pain-note" name="pain_note" class="text-input" placeholder="e.g. XLOOKUPs break, IBAN formats fail, manual find/replace takes 40 min..." maxlength="240" />
-                </div>
-
-                <button type="submit" class="btn btn-primary" style="width: 100%;">Reserve Founding Spot ($39)</button>
-                <p class="form-note">$0 charged today. Choose Card Checkout or Firm Expense PDF Invoice on Step 2.</p>
-              </form>
-            </div>
-
-            <!-- STEP 2 -->
-            <div id="form-step-2" class="hidden">
-              <div class="form-step-tag">Step 2 of 2 · Lock $39 Founding Rate</div>
-              <h3>Spot Reserved — Confirm Billing Preference ($39)</h3>
-
-              <div class="reserved-summary" id="reserved-summary"></div>
-
-              <div class="payment-option">
-                <h4>Pay Only When v1 Ships ($0 Charged Today)</h4>
-                <p>Select how you prefer to settle your one-time $39 Founding License once the macOS &amp; Windows v1 desktop build is ready for delivery:</p>
-                <div class="step2-actions">
-                  <button type="button" class="btn btn-primary" id="card-checkout-btn" data-billing-intent="card_checkout">Send Card Checkout Link ($39 — Personal / Solo Card)</button>
-                  <button type="button" class="btn btn-secondary" id="firm-invoice-btn" data-billing-intent="firm_invoice">Request Firm Expense Invoice ($39 — PDF Invoice)</button>
-                </div>
-                <div class="status-box" id="invoice-status" role="status"></div>
-              </div>
-            </div>
+          <h3>Preserved as an Interactive Engineering Reference</h3>
+          <p>Following Gate-0 practitioner interviews and market validation (Nov–Dec 2026), commercial desktop development was halted prior to v1 build implementation. No email addresses, form submissions, or analytics events are collected on this page. The multi-sheet Excel/CSV and DOCX/Digital PDF pipeline above remains live as a self-contained client-side demo.</p>
+          <div class="archive-actions">
+            <a href="#demo" class="btn btn-primary btn-sm">↑ Back to Interactive Demo</a>
+            <a href="https://github.com/kelbic/localtwin/blob/main/POSTMORTEM_GATE0.md" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">Read Gate-0 Postmortem →</a>
           </div>
         </div>
       </div>
@@ -1972,67 +1955,26 @@
   <footer>
     <div class="container">
       <div class="footer-inner">
-        <span>LocalTwin · 100% Offline Desktop Synthetic Data Utility</span>
-        <span>Zero cloud uploads · Zero telemetry · Airplane Mode verified</span>
+        <span>LocalTwin · Archived Gate-0 Architecture Demo (Dec 2026)</span>
+        <span>Zero cloud uploads · Zero telemetry · Zero email collection</span>
       </div>
-      <p class="footer-disclaimer">LocalTwin is a local data-minimization utility and does not constitute legal advice; review client engagement terms where AI assistance is restricted.</p>
+      <p class="footer-disclaimer">LocalTwin is an archived local data-minimization architecture demo and does not constitute legal advice; review client engagement terms where AI assistance is restricted.</p>
     </div>
   </footer>
 
   <script>
-    const CONFIG = {
-      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbw-wB1g5kjfKli3IojNswCOIDSao1orW7ONsAi_lBDNm-uV5-cZUJH5yJ34iy5jSKDI/exec"
-    };
-
     (function () {
       "use strict";
 
-      // --- UTM & State ---
-      const urlParams = new URLSearchParams(window.location.search);
-      const utmSource = (urlParams.get("utm_source") || "direct").trim();
-
       const state = {
         activeTab: "excel",
-        email: "",
-        selectedFormat: "",
-        painNote: "",
         excelRestored: false,
         docxRestored: false,
         firedStep3: { excel: false, docx: false }
       };
 
-      // --- Silent Background Event Tracking ---
-      function trackEvent(eventType, extra) {
-        const payload = {
-          timestamp: new Date().toISOString(),
-          event_type: eventType,
-          utm_source: utmSource,
-          selected_format: (extra && extra.selected_format) || state.selectedFormat || "",
-          email: (extra && extra.email) || state.email || "",
-          payment_status: (extra && extra.payment_status) || "",
-          tx_hash_or_note: (extra && extra.tx_hash_or_note) || ""
-        };
-
-        if (!CONFIG.APPS_SCRIPT_URL || CONFIG.APPS_SCRIPT_URL.indexOf("REPLACE_WITH") !== -1) {
-          console.log("[LocalTwin Analytics - Local Debug]", payload);
-          return;
-        }
-
-        try {
-          fetch(CONFIG.APPS_SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: {
-              "Content-Type": "text/plain;charset=utf-8"
-            },
-            body: JSON.stringify(payload)
-          }).catch(function () {
-            // Silent failure in background tracking
-          });
-        } catch (err) {
-          // Never interrupt user experience
-        }
-      }
+      // Archived demo: outbound analytics & lead webhook disabled (0 network calls)
+      function trackEvent() {}
 
       // --- Demo Tab Switching ---
       const tabButtons = document.querySelectorAll(".demo-tab-btn");
@@ -2315,124 +2257,12 @@
         });
       }
 
-      // --- 2-Step Founding Form ---
+      // --- Archived Gate-0 Guard: lead capture permanently disabled ---
       const leadForm = document.getElementById("lead-form");
-      const step1Box = document.getElementById("form-step-1");
-      const step2Box = document.getElementById("form-step-2");
-      const step1Error = document.getElementById("step1-error");
-      const reservedSummary = document.getElementById("reserved-summary");
-
-      function showError(el, msg) {
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add("visible");
-      }
-
-      function clearError(el) {
-        if (!el) return;
-        el.textContent = "";
-        el.classList.remove("visible");
-      }
-
       if (leadForm) {
         leadForm.addEventListener("submit", function (e) {
           e.preventDefault();
-          clearError(step1Error);
-
-          const checkedRadio = leadForm.querySelector('input[name="selected_format"]:checked');
-          const emailInput = document.getElementById("work-email");
-          const painInput = document.getElementById("pain-note");
-
-          const selectedFormat = checkedRadio ? checkedRadio.value : "";
-          const email = emailInput ? emailInput.value.trim() : "";
-          const painNote = painInput ? painInput.value.trim() : "";
-
-          if (!selectedFormat) {
-            showError(step1Error, "Please select your primary file type.");
-            return;
-          }
-
-          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-          if (!email || !emailPattern.test(email)) {
-            showError(step1Error, "Please enter a valid work email address.");
-            return;
-          }
-
-          state.selectedFormat = selectedFormat;
-          state.email = email;
-          state.painNote = painNote;
-
-          trackEvent("lead_submit", {
-            selected_format: selectedFormat,
-            email: email,
-            payment_status: "spot_reserved",
-            tx_hash_or_note: painNote
-          });
-
-          const formatLabels = {
-            excel_csv: "Financial Excel / CSV",
-            docx_pdf: "Legal / CPA DOCX & Digital PDF",
-            both: "Both (Excel/CSV + DOCX & Digital PDF)"
-          };
-
-          if (reservedSummary) {
-            reservedSummary.textContent =
-              "Reserved for: " + email + " · Format: " + (formatLabels[selectedFormat] || selectedFormat);
-          }
-
-          if (step1Box) step1Box.classList.add("hidden");
-          if (step2Box) step2Box.classList.remove("hidden");
-        });
-      }
-
-      // --- Step 2 B2B Billing Intent Actions (Card Checkout vs. Firm PDF Invoice) ---
-      const cardCheckoutBtn = document.getElementById("card-checkout-btn");
-      const firmInvoiceBtn = document.getElementById("firm-invoice-btn");
-      const invoiceStatus = document.getElementById("invoice-status");
-
-      function submitBillingIntent(intentType) {
-        const isCard = intentType === "card_checkout";
-        const noteText = isCard
-          ? "card_checkout — Send Card Checkout Link ($39 — Personal / Solo Card)"
-          : "firm_invoice — Request Firm Expense Invoice ($39 — PDF Invoice)";
-
-        trackEvent("invoice_intent", {
-          selected_format: state.selectedFormat,
-          email: state.email,
-          payment_status: intentType,
-          tx_hash_or_note: noteText
-        });
-
-        if (invoiceStatus) {
-          const methodLabel = isCard ? "Personal / Solo Card checkout link" : "Firm Expense PDF Invoice";
-          invoiceStatus.textContent =
-            "Confirmed: Your seat in the 5-spot Founding Batch is reserved at $39 (" +
-            methodLabel +
-            "). $0 charged today — payment is collected only when your macOS & Windows v1 build is delivered to " +
-            state.email +
-            ".";
-          invoiceStatus.classList.add("visible");
-        }
-
-        if (cardCheckoutBtn) {
-          cardCheckoutBtn.disabled = true;
-          if (isCard) cardCheckoutBtn.textContent = "✓ Card Checkout Link Locked ($39)";
-        }
-        if (firmInvoiceBtn) {
-          firmInvoiceBtn.disabled = true;
-          if (!isCard) firmInvoiceBtn.textContent = "✓ Firm Expense Invoice Locked ($39)";
-        }
-      }
-
-      if (cardCheckoutBtn) {
-        cardCheckoutBtn.addEventListener("click", function () {
-          submitBillingIntent("card_checkout");
-        });
-      }
-
-      if (firmInvoiceBtn) {
-        firmInvoiceBtn.addEventListener("click", function () {
-          submitBillingIntent("firm_invoice");
+          return false;
         });
       }
     })();
